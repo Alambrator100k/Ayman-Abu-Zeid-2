@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>أيمن أبوزيد | ALAMBRATOR | Software Developer & Cybersecurity Specialist</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=IBM+Plex+Sans+Arabic:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    :root {
+      --bg-primary: #0b0e17;
+      --bg-secondary: #111827;
+      --text-primary: #e2e8f0;
+      --text-accent: #38bdf8;
+      --cyan-glow: #22d3ee;
+      --neon-blue: #3b82f6;
+      --card-glass: rgba(17, 24, 39, 0.6);
+      --border-glow: rgba(56, 189, 248, 0.3);
+      --shadow-glow: 0 0 30px rgba(56, 189, 248, 0.15);
+    }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.3s, color 0.3s;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* loading screen */
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: #0b0e17;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 4px;
+      color: var(--text-accent);
+      transition: opacity 0.8s ease;
+    }
+    #loading-screen .loader {
+      font-size: 1rem;
+      margin-top: 20px;
+      color: #64748b;
+      font-weight: 300;
+    }
+    .glitch-text {
+      animation: glitch 1.8s infinite;
+    }
+    @keyframes glitch {
+      0%, 100% { text-shadow: 2px 0 var(--cyan-glow), -2px 0 var(--neon-blue); }
+      20% { text-shadow: -3px 0 var(--neon-blue), 3px 0 var(--cyan-glow); }
+      40% { text-shadow: 3px 0 var(--cyan-glow), -3px 0 var(--neon-blue); }
+      60% { text-shadow: -2px 0 var(--neon-blue), 2px 0 var(--cyan-glow); }
+    }
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0b0e17; }
+    ::-webkit-scrollbar-thumb { background: var(--neon-blue); border-radius: 10px; }
+
+    /* nav */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11, 14, 23, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+      padding: 12px 0;
+      transition: 0.3s;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--text-accent);
+      letter-spacing: 2px;
+    }
+    .nav-logo span { color: var(--cyan-glow); }
+    .nav-menu {
+      display: flex;
+      gap: 16px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-menu a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .nav-menu a:hover {
+      background: rgba(56, 189, 248, 0.15);
+      color: white;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+    }
+    .nav-toggle {
+      display: none;
+      font-size: 1.7rem;
+      background: transparent;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    @media (max-width: 868px) {
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        background: rgba(11, 14, 23, 0.95);
+        backdrop-filter: blur(20px);
+        padding: 20px;
+        border-radius: 20px;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        width: 220px;
+        border: 1px solid rgba(56, 189, 248, 0.2);
+      }
+      .nav-menu.active { display: flex; }
+      .nav-toggle { display: block; }
+    }
+
+    /* scroll progress */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--cyan-glow));
+      z-index: 1001;
+      width: 0%;
+      transition: width 0.1s;
+    }
+
+    /* hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 20px 60px;
+      position: relative;
+      background: radial-gradient(circle at 30% 40%, #13213c, #0b0e17 80%);
+    }
+    .hero-content {
+      max-width: 800px;
+    }
+    .hero-name {
+      font-size: 4.5rem;
+      font-weight: 900;
+      letter-spacing: 6px;
+      color: white;
+      text-shadow: 0 0 30px rgba(56, 189, 248, 0.4);
+    }
+    .hero-name span {
+      color: var(--cyan-glow);
+    }
+    .hero-sub {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: #94a3b8;
+      margin: 10px 0;
+    }
+    .hero-desc {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin: 20px auto;
+      line-height: 1.9;
+    }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 30px;
+    }
+    .btn {
+      padding: 12px 30px;
+      border-radius: 50px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: white;
+      border: 1px solid var(--neon-blue);
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+    }
+    .btn-primary {
+      background: var(--neon-blue);
+      color: #0b0e17;
+      border: none;
+    }
+    .btn-primary:hover {
+      background: var(--cyan-glow);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+      transform: scale(1.03);
+    }
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.1);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);
+    }
+
+    /* section */
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.06);
+    }
+    .section-title {
+      font-size: 2.4rem;
+      font-weight: 700;
+      margin-bottom: 40px;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: 0;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-blue), var(--cyan-glow));
+    }
+
+    /* cards glass */
+    .card-glass {
+      background: var(--card-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 24px;
+      padding: 28px;
+      transition: 0.3s;
+      box-shadow: var(--shadow-glow);
+    }
+    .card-glass:hover {
+      transform: translateY(-6px);
+      border-color: var(--cyan-glow);
+      box-shadow: 0 0 50px rgba(56, 189, 248, 0.2);
+    }
+
+    /* about */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .about-img {
+      text-align: center;
+    }
+    .about-img img {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 3px solid var(--cyan-glow);
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
+      transition: 0.5s;
+      object-fit: cover;
+    }
+    .about-img img:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 70px rgba(56, 189, 248, 0.4);
+    }
+    .about-text p {
+      margin-bottom: 18px;
+      color: #cbd5e1;
+      font-size: 1.05rem;
+    }
+
+    /* skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+    }
+    .skill-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.1);
+      border-radius: 20px;
+      padding: 20px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .skill-card:hover {
+      border-color: var(--cyan-glow);
+      transform: translateY(-5px);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+    }
+    .skill-card h4 { color: var(--text-accent); margin-bottom: 6px; }
+    .skill-card span { font-size: 0.85rem; color: #94a3b8; }
+
+    /* timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    .timeline-item {
+      background: var(--card-glass);
+      backdrop-filter: blur(8px);
+      border-right: 4px solid var(--neon-blue);
+      padding: 18px 24px;
+      border-radius: 16px;
+      transition: 0.3s;
+    }
+    .timeline-item:hover {
+      border-right-color: var(--cyan-glow);
+      transform: translateX(6px);
+    }
+
+    /* projects */
+    .project-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+    .filter-btn {
+      padding: 8px 22px;
+      border-radius: 40px;
+      border: 1px solid #334155;
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--neon-blue);
+      color: #0b0e17;
+      border-color: var(--neon-blue);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 30px;
+    }
+    .project-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(8px);
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.08);
+      transition: 0.3s;
+    }
+    .project-card:hover {
+      transform: scale(1.01) translateY(-8px);
+      border-color: var(--cyan-glow);
+    }
+    .project-card h3 { color: white; }
+    .project-card p { color: #94a3b8; font-size: 0.95rem; }
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .project-tags span {
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: var(--cyan-glow);
+    }
+
+    /* terminal */
+    .terminal-box {
+      background: #0a0f1a;
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid #2d3a5a;
+      font-family: 'IBM Plex Sans Arabic', monospace;
+      color: #a5f3fc;
+      max-width: 600px;
+      margin: 30px auto;
+      box-shadow: 0 0 40px rgba(56, 189, 248, 0.05);
+    }
+    .terminal-box .line {
+      opacity: 0;
+      animation: typeLine 0.3s forwards;
+    }
+    @keyframes typeLine {
+      to { opacity: 1; }
+    }
+
+    /* bot */
+    .bot-float {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      z-index: 999;
+      background: var(--neon-blue);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      color: #0b0e17;
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+      transition: 0.3s;
+      border: none;
+    }
+    .bot-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.7);
+    }
+    .bot-window {
+      position: fixed;
+      bottom: 100px;
+      left: 30px;
+      width: 280px;
+      background: #111827;
+      border-radius: 24px;
+      padding: 20px;
+      border: 1px solid var(--cyan-glow);
+      backdrop-filter: blur(20px);
+      display: none;
+      z-index: 999;
+      color: #e2e8f0;
+    }
+    .bot-window.active { display: block; }
+    .bot-window .bot-msg {
+      background: #1e293b;
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* contact */
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      margin: 10px 0;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      color: white;
+      font-family: inherit;
+    }
+    .contact-form input[type="file"] {
+      padding: 10px;
+      background: #1e293b;
+      color: #94a3b8;
+    }
+    .contact-form button {
+      background: var(--neon-blue);
+      border: none;
+      padding: 14px 34px;
+      border-radius: 50px;
+      font-weight: 700;
+      color: #0b0e17;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-form button:hover {
+      background: var(--cyan-glow);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+    }
+    .form-status {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 12px;
+      display: none;
+    }
+    .form-status.success {
+      display: block;
+      background: rgba(34, 211, 238, 0.15);
+      border: 1px solid var(--cyan-glow);
+      color: var(--cyan-glow);
+    }
+    .form-status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #ef4444;
+      color: #ef4444;
+    }
+
+    /* footer */
+    .footer {
+      background: #0a0f1a;
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid #1e293b;
+    }
+    .social-icons a {
+      color: #94a3b8;
+      font-size: 1.5rem;
+      margin: 0 12px;
+      transition: 0.3s;
+    }
+    .social-icons a:hover { color: var(--cyan-glow); }
+
+    /* responsive */
+    @media (max-width: 768px) {
+      .hero-name { font-size: 2.8rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-menu { right: 10px; }
+    }
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * { animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-screen">
+    <div class="glitch-text">ALAMBRATOR</div>
+    <div class="loader">Initializing Portfolio...</div>
+  </div>
+  <div id="progress-bar"></div>
+
+  <!-- nav -->
+  <nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+    <div class="container nav-container">
+      <div class="nav-logo">A<span>LAMBRATOR</span></div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#home">الرئيسية</a></li>
+        <li><a href="#about">من أنا</a></li>
+        <li><a href="#skills">المهارات</a></li>
+        <li><a href="#experience">الخبرات</a></li>
+        <li><a href="#projects">المشاريع</a></li>
+        <li><a href="#security">الأمن السيبراني</a></li>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#tools">الأدوات</a></li>
+        <li><a href="#github">GitHub</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="تبديل القائمة"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h1 class="hero-name">ALAMBRATOR</h1>
+      <h2 style="font-weight:300; font-size:1.8rem;">أيمن أبوزيد</h2>
+      <p class="hero-sub">Software Developer | Cybersecurity Specialist | Security Researcher</p>
+      <p class="hero-desc">أطوّر مواقع وتطبيقات وأدوات برمجية، وأعمل على تحليل الأنظمة والبرمجيات واختبار أمانها وحمايتها، مع اهتمام خاص بأمن تطبيقات Android وتحليل البرمجيات المشبوهة.</p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary"><i class="fas fa-code"></i> استكشف أعمالي</a>
+        <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> تواصل معي</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section id="about" class="container">
+    <h2 class="section-title">من أنا؟</h2>
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://avatars.githubusercontent.com/u/153395613?v=4" alt="أيمن أبوزيد ALAMBRATOR" loading="lazy"/>
+        <div style="margin-top:20px; color:#94a3b8;"><i class="fas fa-map-pin"></i> الإسكندرية، مصر</div>
+      </div>
+      <div class="about-text">
+        <p>أنا <strong>أيمن أبوزيد</strong>، مبرمج ومطور برمجيات وباحث في الأمن السيبراني. شغفي يمتد من بناء تطبيقات ومواقع ويب إلى تحليل الأنظمة والبرمجيات الضارة وحماية أجهزة Android. أؤمن بالتعلم المستمر واستخدام التقنية لحل المشكلات بطرق إبداعية.</p>
+        <p>خبرتي تشمل <strong>Java, Python, JavaScript</strong> وتطوير الواجهات، بالإضافة إلى <strong>الاختبار الأخلاقي</strong> وتحليل الثغرات، مع تركيز خاص على أمن Android وإزالة البرمجيات الخبيثة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- skills -->
+  <section id="skills" class="container">
+    <h2 class="section-title">المهارات</h2>
+    <div class="skills-grid" id="skillsGrid"></div>
+  </section>
+
+  <!-- experience -->
+  <section id="experience" class="container">
+    <h2 class="section-title">الخبرات</h2>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- projects -->
+  <section id="projects" class="container">
+    <h2 class="section-title">المشاريع</h2>
+    <div class="project-filters" id="projectFilters"></div>
+    <div class="projects-grid" id="projectsGrid"></div>
+  </section>
+
+  <!-- security -->
+  <section id="security" class="container">
+    <h2 class="section-title">الأمن السيبراني</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:20px; margin-bottom:30px;">
+      <div class="card-glass" style="text-align:center;">🔒 Security Testing</div>
+      <div class="card-glass" style="text-align:center;">🛡️ Vulnerability Analysis</div>
+      <div class="card-glass" style="text-align:center;">🐞 Malware Analysis</div>
+      <div class="card-glass" style="text-align:center;">📱 Android Security</div>
+    </div>
+    <div class="terminal-box">
+      <div class="line">$ whoami</div>
+      <div class="line">ALAMBRATOR</div>
+      <div class="line">$ role</div>
+      <div class="line">Software Developer & Cybersecurity Specialist</div>
+      <div class="line">$ focus</div>
+      <div class="line">Web • Android • Security • Tools</div>
+      <div class="line" style="color:#38bdf8;">System Ready.</div>
+    </div>
+  </section>
+
+  <!-- services -->
+  <section id="services" class="container">
+    <h2 class="section-title">الخدمات</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:20px;">
+      <div class="card-glass">تطوير مواقع الويب</div>
+      <div class="card-glass">تطوير تطبيقات Android</div>
+      <div class="card-glass">تطوير أدوات برمجية</div>
+      <div class="card-glass">Java / Python Development</div>
+      <div class="card-glass">Security Testing</div>
+      <div class="card-glass">Android Security Assessment</div>
+      <div class="card-glass">Malware Analysis</div>
+      <div class="card-glass">إزالة البرمجيات الخبيثة</div>
+    </div>
+    <p style="margin-top:20px; color:#94a3b8; font-size:0.9rem;"><i class="fas fa-shield-alt"></i> جميع خدمات الأمن تتم بشكل قانوني وبإذن صاحب النظام.</p>
+  </section>
+
+  <!-- tools -->
+  <section id="tools" class="container">
+    <h2 class="section-title">الأدوات</h2>
+    <div id="toolsGrid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:20px;"></div>
+  </section>
+
+  <!-- github -->
+  <section id="github" class="container">
+    <h2 class="section-title">GitHub</h2>
+    <div class="card-glass" style="text-align:center;">
+      <i class="fab fa-github" style="font-size:3rem; color:var(--cyan-glow);"></i>
+      <p><a href="https://github.com/Alambrator100k" target="_blank" style="color:var(--text-accent);">github.com/Alambrator100k</a></p>
+      <p style="color:#94a3b8;">مشاريع وأكواد مفتوحة المصدر</p>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact" class="container">
+    <h2 class="section-title">Let's Build Something Great</h2>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:30px;">
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="userName" placeholder="الاسم" required/>
+        <input type="tel" id="userPhone" placeholder="رقم الهاتف" required/>
+        <input type="file" id="userImage" accept="image/*"/>
+        <textarea id="userMessage" rows="4" placeholder="الرسالة" required></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> إرسال</button>
+        <div id="formStatus" class="form-status"></div>
+      </form>
+      <div>
+        <div class="card-glass" style="margin-bottom:20px;">
+          <p><i class="fab fa-whatsapp"></i> <a href="https://wa.me/qr/ZXYW3OTCX35TO1" target="_blank" style="color:var(--text-accent);">WhatsApp</a></p>
+          <p><i class="fab fa-telegram"></i> <a href="https://t.me/as_bot_as" target="_blank" style="color:var(--text-accent);">Telegram</a></p>
+          <p><i class="fab fa-github"></i> <a href="https://github.com/Alambrator100k" target="_blank" style="color:var(--text-accent);">GitHub</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div style="font-size:1.6rem; font-weight:900;">ALAMBRATOR</div>
+    <p>أيمن أبوزيد • Software Developer & Cybersecurity Specialist</p>
+    <div class="social-icons">
+      <a href="https://github.com/Alambrator100k" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
+      <a href="https://youtube.com/@alambrator_as?si=AxHk4jU5pw-KGo-R" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      <a href="https://www.facebook.com/profile.php?id=100074719984976&mibextid=ZbWKwL" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+      <a href="https://www.tiktok.com/@as_1k_as?_r=1&_t=ZS-98KuYucROVU" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+      <a href="https://t.me/as_bot_as" target="_blank" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+      <a href="https://whatsapp.com/channel/0029Vasyo14F6sn0brA3PY0T" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    </div>
+    <p style="margin-top:20px; color:#64748b;">© 2026 ALAMBRATOR — All Rights Reserved</p>
+  </footer>
+
+  <!-- bot -->
+  <button class="bot-float" id="botToggle" aria-label="المساعد"><i class="fas fa-robot"></i></button>
+  <div class="bot-window" id="botWindow">
+    <div class="bot-msg">👋 أنا مساعد ALAMBRATOR. اختر:</div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+      <button class="bot-opt" data-opt="about">من أنا</button>
+      <button class="bot-opt" data-opt="skills">المهارات</button>
+      <button class="bot-opt" data-opt="projects">المشاريع</button>
+      <button class="bot-opt" data-opt="security">الأمن</button>
+      <button class="bot-opt" data-opt="contact">تواصل</button>
+    </div>
+    <div id="botResponse" style="margin-top:12px; color:#cbd5e1;"></div>
+  </div>
+
+  <script>
+    (function(){
+      // loading
+      window.addEventListener('load', ()=>{
+        setTimeout(()=>{
+          document.getElementById('loading-screen').style.opacity = '0';
+          setTimeout(()=> document.getElementById('loading-screen').style.display = 'none', 700);
+        }, 900);
+      });
+      // progress bar
+      window.addEventListener('scroll', ()=>{
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        const pos = window.scrollY;
+        document.getElementById('progress-bar').style.width = (pos/h*100)+'%';
+      });
+      
+      // nav toggle - improved: close when clicking outside or on any link
+      const navToggle = document.getElementById('navToggle');
+      const navMenu = document.getElementById('navMenu');
+      
+      function closeNav() {
+        navMenu.classList.remove('active');
+      }
+      
+      navToggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        navMenu.classList.toggle('active');
+      });
+      
+      // Close when clicking any nav link
+      document.querySelectorAll('.nav-menu a').forEach(link => {
+        link.addEventListener('click', closeNav);
+      });
+      
+      // Close when clicking outside the nav
+      document.addEventListener('click', function(e) {
+        const isNavClick = e.target.closest('.navbar');
+        if (!isNavClick && navMenu.classList.contains('active')) {
+          closeNav();
+        }
+      });
+
+      // skills
+      const skillsData = {
+        'Programming': ['Java','Python','JavaScript','HTML5','CSS3'],
+        'Web Development': ['Front-End','Responsive Design','UI/UX','Web Apps','JS Apps'],
+        'Android': ['Android Dev','Java Android','APK Analysis','Android Security','Malware Removal'],
+        'Cybersecurity': ['Ethical Hacking','Penetration Testing','Vulnerability Assessment','Malware Analysis','Incident Analysis']
+      };
+      const skillsGrid = document.getElementById('skillsGrid');
+      Object.entries(skillsData).forEach(([cat, items])=>{
+        const div = document.createElement('div');
+        div.className = 'skill-card';
+        div.innerHTML = `<h4>${cat}</h4>` + items.map(s=>`<span>${s}</span>`).join(' • ');
+        skillsGrid.appendChild(div);
+      });
+
+      // timeline
+      const exp = [
+        { title:'Web Development', desc:'تصميم وتطوير مواقع ويب تفاعلية باستخدام HTML/CSS/JS', tech:'HTML, CSS, JS' },
+        { title:'Application Development', desc:'تطوير تطبيقات Android وأدوات برمجية بلغة Java', tech:'Java, Android' },
+        { title:'Security Testing', desc:'اختبار اختراق أخلاقي وتحليل ثغرات', tech:'Ethical Hacking' },
+        { title:'Android Security', desc:'تحليل APK، إزالة البرمجيات الضارة، تأمين التطبيقات', tech:'Android, Malware Analysis' },
+        { title:'Malware Analysis', desc:'تحليل البرمجيات المشبوهة واكتشاف آثار الاختراق', tech:'Security Research' },
+      ];
+      const timeline = document.getElementById('timeline');
+      exp.forEach(e=>{
+        const item = document.createElement('div');
+        item.className = 'timeline-item';
+        item.innerHTML = `<h4 style="color:var(--text-accent);">${e.title}</h4><p>${e.desc}</p><span style="color:#94a3b8;font-size:0.85rem;">${e.tech}</span>`;
+        timeline.appendChild(item);
+      });
+
+      // projects
+      const projects = [
+        { name:'My Projects', desc:'مجموعة مشاريع برمجية متنوعة', tags:['Web','Java','Python'], link:'https://alambrator100k.github.io/My-projects/' },
+        { name:'Services', desc:'خدمات تقنية وأمن سيبراني', tags:['Web','Security'], link:'https://alambrator100k.github.io/Services/' },
+        { name:'Android Tool', desc:'أداة لتحليل ملفات APK', tags:['Android','Security','Java'] },
+        { name:'Security Scanner', desc:'مسح الثغرات الأمنية', tags:['Python','Security'] },
+      ];
+      const projGrid = document.getElementById('projectsGrid');
+      projects.forEach(p=>{
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `<h3>${p.name}</h3><p>${p.desc}</p><div class="project-tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+          ${p.link ? `<a href="${p.link}" target="_blank" class="btn" style="padding:6px 16px;font-size:0.8rem;"><i class="fas fa-external-link-alt"></i> عرض</a>` : ''}
+        `;
+        projGrid.appendChild(card);
+      });
+
+      // tools
+      const tools = [
+        { name:'ALAMBRATOR Scanner', desc:'تحليل أمني للملفات', status:'Beta' },
+        { name:'APK Analyzer', desc:'فحص تطبيقات Android', status:'متاح' },
+        { name:'Security Kit', desc:'مجموعة أدوات اختبار', status:'قيد التطوير' },
+      ];
+      const toolsGrid = document.getElementById('toolsGrid');
+      tools.forEach(t=>{
+        const div = document.createElement('div');
+        div.className = 'card-glass';
+        div.innerHTML = `<h4 style="color:var(--text-accent);">${t.name}</h4><p>${t.desc}</p><span style="color:#94a3b8;font-size:0.8rem;">${t.status}</span>`;
+        toolsGrid.appendChild(div);
+      });
+
+      // bot
+      const botToggle = document.getElementById('botToggle');
+      const botWindow = document.getElementById('botWindow');
+      botToggle.addEventListener('click', ()=>{
+        botWindow.classList.toggle('active');
+      });
+      document.querySelectorAll('.bot-opt').forEach(btn=>{
+        btn.addEventListener('click', function(){
+          const opt = this.dataset.opt;
+          const resp = {
+            about:'أيمن أبوزيد مبرمج وباحث أمني، يعمل على تطوير البرمجيات وحماية الأنظمة.',
+            skills:'يتقن Java, Python, JavaScript, HTML, CSS ولديه خبرة في الأمن السيبراني.',
+            projects:'لديه مشاريع في تطوير الويب، Android، والأدوات الأمنية.',
+            security:'يعمل في تحليل الثغرات، اختبار الاختراق الأخلاقي، وأمن Android.',
+            contact:'يمكنك التواصل عبر النموذج أو واتساب أو تيليجرام.'
+          };
+          document.getElementById('botResponse').innerHTML = `<div class="bot-msg">${resp[opt] || 'اختر أحد الخيارات'}</div>`;
+        });
+      });
+
+      // Contact form - send to Telegram
+      const contactForm = document.getElementById('contactForm');
+      const formStatus = document.getElementById('formStatus');
+      
+      const BOT_TOKEN = '7144838322:AAEYLHsGFavk7BAlHqfcsV5XuXvOEadS6KA';
+      const CHAT_ID = '6113061454';
+
+      contactForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        const message = document.getElementById('userMessage').value.trim();
+        const imageFile = document.getElementById('userImage').files[0];
+        
+        if (!name || !phone || !message) {
+          formStatus.className = 'form-status error';
+          formStatus.textContent = '⚠️ الرجاء ملء جميع الحقول المطلوبة';
+          return;
+        }
+
+        formStatus.className = 'form-status';
+        formStatus.textContent = '⏳ جاري الإرسال...';
+        formStatus.style.display = 'block';
+
+        try {
+          // Prepare message text
+          let text = `📩 *رسالة جديدة من الموقع*\n\n`;
+          text += `👤 *الاسم:* ${name}\n`;
+          text += `📱 *رقم الهاتف:* ${phone}\n`;
+          text += `💬 *الرسالة:* ${message}\n`;
+          text += `🕒 *التوقيت:* ${new Date().toLocaleString('ar-EG')}`;
+
+          // Send text message
+          let url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+          let response = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: CHAT_ID,
+              text: text,
+              parse_mode: 'Markdown'
+            })
+          });
+
+          let result = await response.json();
+          
+          if (!result.ok) {
+            throw new Error(result.description || 'فشل الإرسال');
+          }
+
+          // If there's an image, send it as photo
+          if (imageFile) {
+            const formData = new FormData();
+            formData.append('chat_id', CHAT_ID);
+            formData.append('photo', imageFile);
+            formData.append('caption', `📎 صورة مرفقة من ${name}`);
+
+            const photoUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
+            const photoResponse = await fetch(photoUrl, {
+              method: 'POST',
+              body: formData
+            });
+            
+            const photoResult = await photoResponse.json();
+            if (!photoResult.ok) {
+              console.warn('فشل إرسال الصورة:', photoResult.description);
+            }
+          }
+
+          formStatus.className = 'form-status success';
+          formStatus.textContent = '✅ تم الإرسال بنجاح! سيتم الرد عليك قريباً.';
+          contactForm.reset();
+          
+        } catch (error) {
+          console.error('Error:', error);
+          formStatus.className = 'form-status error';
+          formStatus.textContent = '❌ حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.';
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
